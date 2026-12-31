@@ -1,6 +1,6 @@
 // A scripted talk with Cheppandi. The real app uses the Gemini Live API. This one needs no key and no microphone.
 
-const MOVIES = ["The Big Wedding", "Temple Lamp", "River Train", "Grandpa's Village"];
+const MOVIES = ["The Big Wedding", "OG", "River Train", "Grandpa's Village"];
 const START = "start";
 const LIST = "list";
 const YOUTUBE = "youtube";
@@ -16,15 +16,16 @@ const STEPS = {
     line: say("చెప్పండి, సినిమా పెట్టమంటారా?", "Tell me, shall I play a movie?"),
     replies: [
       say("అవును, ఏమున్నాయి?", "Yes, what is there?", LIST),
-      say("తాతయ్య సినిమా పెట్టు", "Play the grandpa movie", playMovie(4)),
+      say("OG మూవీ పెట్టు", "Play the OG movie", playMovie(2)),
       say("వద్దు", "No", YOUTUBE),
     ],
   },
   [LIST]: {
     line: say(`${MOVIES.join(", ")} ఉన్నాయి. ఏది పెట్టమంటారు?`, "There are four movies. Which one shall I play?"),
     replies: [
-      say("రెండోది పెట్టు", "Play the second one", playMovie(2)),
+      say("OG మూవీ పెట్టు", "Play the OG movie", playMovie(2)),
       say("రైలు సినిమా పెట్టు", "Play the train movie", playMovie(3)),
+      say("తాతయ్య సినిమా పెట్టు", "Play the grandpa movie", playMovie(4)),
     ],
   },
   [YOUTUBE]: {
@@ -50,7 +51,7 @@ const TEMPLATE = `
   </div>
   <p class="you">You say:</p>
   <div class="replies"></div>
-  <p class="note">This is a scripted demo with invented movies. The real app listens, and uses your own Gemini key.
+  <p class="note">This is a scripted demo. The pictures are samples, not scenes from real films. The real app listens, and uses your own Gemini key.
   <a href="https://github.com/dineshkrishna9999/cheppandi">See Cheppandi</a> <button type="button" class="voice" aria-pressed="false" hidden>Turn the voice on</button></p>`;
 
 function teluguVoice() {
