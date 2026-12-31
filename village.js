@@ -1,5 +1,6 @@
 import { drawScene, measure } from "./scene.js";
 import { openTv } from "./tv.js";
+import { addSankranti, FESTIVAL_HASH, GREETING, isSankranti } from "./festival.js";
 
 // The daily workflow on the GitHub profile writes these files.
 const DATA = "https://raw.githubusercontent.com/dineshkrishna9999/dineshkrishna9999/main/sky";
@@ -17,6 +18,7 @@ const GITHUB_LOGIN = /^[a-z\d](?:[a-z\d-]{0,38})(?:\[bot\])?$/i;
 
 const root = document.documentElement;
 const scene = document.getElementById("scene");
+const hint = document.querySelector(".hint");
 const panel = document.getElementById("panel");
 const panelBody = document.getElementById("panel-body");
 const articles = [...document.querySelectorAll("#projects ~ .cards article")];
@@ -40,7 +42,12 @@ function draw({ force = false } = {}) {
   drawnFor = key;
   root.style.setProperty("--unit", `${size.unit}px`);
   scene.style.height = `${size.height * size.unit}px`;
-  scene.innerHTML = drawScene({ size, faces, edition, visitors, projectCount: articles.length, now: new Date() });
+  const now = new Date();
+  scene.innerHTML = drawScene({ size, faces, edition, visitors, projectCount: articles.length, now });
+  if (isSankranti(now, location.hash)) {
+    addSankranti(scene.firstElementChild, size);
+    hint.innerHTML = GREETING;
+  }
 }
 
 function showVisitor({ login, text }) {
@@ -128,7 +135,10 @@ async function loadVisitors() {
 draw();
 openFromLink();
 addEventListener("resize", () => draw());
-addEventListener("hashchange", openFromLink);
+addEventListener("hashchange", () => {
+  if (location.hash === FESTIVAL_HASH) draw({ force: true });
+  openFromLink();
+});
 // The village works without this data, so a failure only leaves out today's headline or the visitors.
 Promise.allSettled([loadNews(), loadVisitors()]).then((results) => {
   results.filter((result) => result.status === "rejected").forEach((result) => console.warn(result.reason));

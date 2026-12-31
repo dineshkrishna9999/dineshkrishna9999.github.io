@@ -87,6 +87,24 @@ a { color: var(--ink); }
 @keyframes screen { 0% { fill: #67c7ff; } 30% { fill: #ffb35c; } 55% { fill: #8be0a4; } 80% { fill: #c79bff; } }
 @keyframes rain { to { transform: translate(-280px, var(--fall)); } }
 
+/* Sankranti */
+.hint [lang="te"] { font-size: 1.2em; font-weight: 700; }
+.kite { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* The outline would box in the whole string, so the kite glows instead. */
+.kite:focus { outline: none; }
+.kite:focus-visible .kite-body, .kite:hover .kite-body { filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 3px var(--ink)); }
+.string { fill: none; stroke: var(--text); stroke-width: 1.2; opacity: .55; pointer-events: none; }
+.swing { animation: swing 6s ease-in-out infinite alternate; }
+.kite.cut .string { opacity: 0; }
+.kite.cut .kite-body { opacity: 0; animation: fly-away 4s ease-in both; }
+.muggu { stroke-linejoin: round; }
+.flame { animation: flame .9s ease-in-out infinite alternate; }
+.spark { animation: spark 3s linear infinite; }
+@keyframes swing { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+@keyframes fly-away { from { transform: none; opacity: 1; } 70% { opacity: 1; } to { transform: translate(260px, -240px) rotate(300deg); opacity: 0; } }
+@keyframes flame { from { transform: scale(.92, .9) rotate(-3deg); } to { transform: scale(1.05, 1.1) rotate(3deg); } }
+@keyframes spark { from { transform: none; opacity: 1; } to { transform: translate(18px, -90px); opacity: 0; } }
+
 /* The list below the village */
 main, footer { max-width: 1120px; margin: 0 auto; padding: 2.5rem 1.25rem 0; }
 main h2 { font-size: 2rem; }
@@ -165,5 +183,5 @@ dialog article img { margin: 2.6rem 0 1rem; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .rise, .rain-lines { display: none; }
+  .rise, .rain-lines, .spark { display: none; }
 }
