@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dinesh Karakambaka</title>
+<title>Dinesh Karakambaka - AI agents and a Telugu village</title>
 <meta name="description" content="A small Telugu village you can touch. Dinesh Karakambaka builds AI agents, a developer newspaper and a TV that understands Telugu.">
 <link rel="canonical" href="https://dineshkrishna9999.github.io/">
 <meta property="og:type" content="website">
@@ -23,6 +23,13 @@
   const hour = new Date().getHours();
   document.documentElement.dataset.sky = hour >= 6 && hour < 18 ? "day" : "night";
 </script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Person", "name": "Dinesh Karakambaka", "url": "https://dineshkrishna9999.github.io/",
+ "description": "Builds AI agents, a developer newspaper and a TV that understands Telugu.",
+ "sameAs": ["https://github.com/dineshkrishna9999", "https://www.linkedin.com/in/dinesh-karakambaka-ab62a6190/"]}
+</script>
+<link rel="modulepreload" href="scene.js">
+<link rel="modulepreload" href="tv.js">
 <script type="module" src="village.js"></script>
 </head>
 <body>
@@ -43,42 +50,42 @@
     <div class="cards">
 
       <article id="meghasandesam">
-        <img src="pictures/meghasandesam.jpg" alt="The front page of Meghasandesam" loading="lazy" width="1000" height="625">
+        <img src="pictures/meghasandesam.webp" alt="The front page of Meghasandesam" loading="lazy" width="800" height="535">
         <h3>Meghasandesam</h3>
         <p>A daily newspaper for developers. When four newsrooms cover one event, you get one headline and every source. No account and no AI ranking.</p>
         <p class="links"><a href="https://dineshkrishna9999.github.io/meghasandesam/">Read today's paper</a> <a href="https://github.com/dineshkrishna9999/meghasandesam">Code</a></p>
       </article>
 
       <article id="cheppandi" data-cloud="A TV in Telugu">
-        <img src="pictures/cheppandi.jpg" alt="The TV asks in Telugu if it should play a movie" loading="lazy" width="1000" height="562">
+        <img src="pictures/cheppandi.webp" alt="The TV asks in Telugu if it should play a movie" loading="lazy" width="800" height="450">
         <h3>Cheppandi</h3>
         <p>A TV you can talk to in Telugu. I made it for parents who find a smart TV difficult. They press one button, and the TV speaks first.</p>
         <p class="links"><button type="button" data-open="tv">Talk to it here</button> <a href="https://github.com/dineshkrishna9999/cheppandi/releases/latest">Get the APK</a> <a href="https://github.com/dineshkrishna9999/cheppandi">Code</a></p>
       </article>
 
       <article id="pageindex-lab" data-cloud="PDFs, no vectors">
-        <img src="pictures/pageindex-lab.jpg" alt="A PDF becomes a section tree that an agent reads" loading="lazy" width="1000" height="562">
+        <img src="pictures/pageindex-lab.webp" alt="A PDF becomes a section tree that an agent reads" loading="lazy" width="800" height="400">
         <h3>PageIndex Lab</h3>
         <p>PDF answers without a vector database. The PDF becomes a tree of sections, and an agent picks the pages to read, as you do with a book.</p>
         <p class="links"><a href="https://github.com/dineshkrishna9999/pageIndex-lab#try">Try it</a> <a href="https://github.com/dineshkrishna9999/pageIndex-lab">Code</a></p>
       </article>
 
       <article id="gurthu" data-cloud="Family AI memory">
-        <img src="pictures/gurthu.jpg" alt="Gurthu shows that Amma said Friday and Kiran said Saturday" loading="lazy" width="1000" height="625">
+        <img src="pictures/gurthu.webp" alt="Gurthu shows that Amma said Friday and Kiran said Saturday" loading="lazy" width="800" height="501">
         <h3>Gurthu</h3>
         <p>A memory agent for a family. Amma says Friday and Kiran says Saturday, so it keeps both until someone decides. Private facts are hidden in code, before the AI sees them.</p>
         <p class="links"><a href="https://github.com/dineshkrishna9999/gurthu/blob/main/demo/gurthu-demo.mp4">Watch the demo</a> <a href="https://github.com/dineshkrishna9999/gurthu">Code</a></p>
       </article>
 
       <article id="firsttoknow" data-cloud="Your stack, briefed">
-        <img src="pictures/firsttoknow.jpg" alt="A FirstToKnow briefing in the terminal" loading="lazy" width="1000" height="500">
+        <img src="pictures/firsttoknow.webp" alt="A FirstToKnow briefing in the terminal" loading="lazy" width="800" height="400">
         <h3>FirstToKnow</h3>
         <p>An agent reads the news about the packages you use and briefs you in the terminal, breaking changes included.</p>
         <p class="links"><a href="https://github.com/dineshkrishna9999/firsttoknow">See how it works</a></p>
       </article>
 
       <article id="og-tv-launcher" data-cloud="A TV with no ads">
-        <img src="pictures/og-tv-launcher.jpg" alt="The OG TV Launcher home screen" loading="lazy" width="1000" height="500">
+        <img src="pictures/og-tv-launcher.webp" alt="The OG TV Launcher home screen" loading="lazy" width="800" height="400">
         <h3>OG TV Launcher</h3>
         <p>A cinematic home screen for Android TV. It is under 1 MB, has no ads, and asks for no internet permission.</p>
         <p class="links"><a href="https://github.com/dineshkrishna9999/og-tv-launcher/releases/latest">Get the APK</a> <a href="https://github.com/dineshkrishna9999/og-tv-launcher">Code</a></p>

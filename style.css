@@ -2,7 +2,8 @@
 @font-face { font-family: "Sky Telugu"; src: url(fonts/telugu.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 
 :root {
-  --unit: 1px;
+  /* The same sizes as measure() in scene.js, so the page does not jump when the scene arrives. */
+  --unit: min(100vw / 1200, 100vh / 800); --scene-height: min(100vh, 980 * 100vw / 1200);
   --sky-top: #a9d2fb; --sky-middle: #dcecfb; --sky-low: #fff0d2;
   --ink: #2453b8; --text: #12204a; --cloud: #fffdf8;
   --far-hill: #a9c4d8; --near-hill: #6fa287; --field: #8fbf5f; --furrow: #5f9345;
@@ -31,7 +32,7 @@ a { color: var(--ink); }
 
 /* The village */
 .village { position: relative; overflow: hidden; background: linear-gradient(var(--sky-top), var(--sky-middle) 50%, var(--sky-low) 80%); }
-#scene:empty { min-height: 60vh; }
+#scene:empty { height: var(--scene-height); }
 #scene svg { display: block; }
 .title { position: absolute; left: calc(52 * var(--unit)); top: calc(42 * var(--unit)); width: calc(590 * var(--unit)); pointer-events: none; }
 .title h1 { font-size: calc(60 * var(--unit)); }
@@ -141,7 +142,16 @@ dialog article img { margin: 2.6rem 0 1rem; }
 .note { font-size: .88rem; }
 .voice { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; cursor: pointer; }
 
+/* The page for a missing address */
+.lost { max-width: none; min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 1.5rem; text-align: center; background: linear-gradient(var(--sky-top), var(--sky-middle) 50%, var(--sky-low)); }
+.lost svg { width: min(420px, 85vw); overflow: visible; }
+.lost h1 { font-size: 2.4rem; }
+.lost p { margin: 0; max-width: 32em; }
+.lost .links { justify-content: center; }
+.lost .links a { background: var(--cloud); color: var(--ink); }
+
 @media (max-width: 700px) {
+  :root { --unit: calc(100vw / 540); --scene-height: clamp(1285 * 100vw / 540, 100vh, 1340 * 100vw / 540); }
   .title { left: calc(28 * var(--unit)); top: calc(24 * var(--unit)); width: auto; right: calc(20 * var(--unit)); }
   .title h1 { font-size: calc(51 * var(--unit)); white-space: nowrap; }
   .title p { font-size: calc(23 * var(--unit)); max-width: none; }

@@ -44,7 +44,7 @@ const TEMPLATE = `
     <div class="tv-talk">
       <span class="orb" aria-hidden="true"></span>
       <div aria-live="polite"><p class="line" lang="te"></p><p class="meaning"></p></div>
-      <div class="movies">${MOVIES.map((name, i) => `<button type="button" data-movie="${i + 1}"><img src="pictures/movie-${i + 1}.jpg" alt=""><span>${i + 1}. ${name}</span></button>`).join("")}</div>
+      <div class="movies">${MOVIES.map((name, i) => `<button type="button" data-movie="${i + 1}"><img src="pictures/movie-${i + 1}.webp" alt=""><span>${i + 1}. ${name}</span></button>`).join("")}</div>
     </div>
     <div class="tv-film" hidden><img alt=""><p></p></div>
   </div>
@@ -109,7 +109,7 @@ export function openTv(body) {
     tv.dataset.state = "speaking";
     body.querySelector(`[data-movie="${number}"]`).classList.add("chosen");
     timer = setTimeout(() => {
-      find(".tv-film img").src = `pictures/movie-${number}.jpg`;
+      find(".tv-film img").src = `pictures/movie-${number}.webp`;
       find(".tv-film p").textContent = name;
       talk.hidden = true;
       film.hidden = false;

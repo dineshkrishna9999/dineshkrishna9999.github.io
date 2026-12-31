@@ -11,6 +11,8 @@ const MESSAGE_TEXT = {
   chai: "Chai break",
   hello: "Hello from afar",
 };
+// A link that ends with this opens the TV, so people can share the talk itself.
+const TV_HASH = "#tv";
 const GITHUB_LOGIN = /^[a-z\d](?:[a-z\d-]{0,38})(?:\[bot\])?$/i;
 
 const root = document.documentElement;
@@ -98,7 +100,12 @@ panel.addEventListener("close", () => {
   stopPanel();
   stopPanel = () => {};
   panelBody.replaceChildren();
+  if (location.hash === TV_HASH) history.replaceState(null, "", location.pathname);
 });
+
+function openFromLink() {
+  if (location.hash === TV_HASH) open(scene.querySelector('[data-open="tv"]'));
+}
 
 async function load(file) {
   const response = await fetch(`${DATA}/${file}`);
@@ -119,7 +126,9 @@ async function loadVisitors() {
 }
 
 draw();
+openFromLink();
 addEventListener("resize", () => draw());
+addEventListener("hashchange", openFromLink);
 // The village works without this data, so a failure only leaves out today's headline or the visitors.
 Promise.allSettled([loadNews(), loadVisitors()]).then((results) => {
   results.filter((result) => result.status === "rejected").forEach((result) => console.warn(result.reason));
